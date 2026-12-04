@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleDisplayName</key>
+    <string>Prompt Beautifier</string>
+    <key>CFBundleExecutable</key>
+    <string>PromptBeautifier</string>
+    <key>CFBundleIdentifier</key>
+    <string>dev.lamma.prompt-beautifier</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>Prompt Beautifier</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>Prompt Beautifier uses Accessibility and keyboard events to read selected text and optionally paste the beautified prompt back.</string>
+    <key>NSServices</key>
+    <array>
+        <dict>
+            <key>NSMenuItem</key>
+            <dict>
+                <key>default</key>
+                <string>Prompt Beautifier/Beautify (Default Preset)</string>
+            </dict>
+            <key>NSMessage</key>
+            <string>beautifyDefaultService</string>
+            <key>NSPortName</key>
+            <string>PromptBeautifier</string>
+            <key>NSSendTypes</key>
+            <array>
+                <string>NSStringPboardType</string>
+                <string>public.utf8-plain-text</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSMenuItem</key>
+            <dict>
+                <key>default</key>
+                <string>Prompt Beautifier/Choose Preset…</string>
+            </dict>
+            <key>NSMessage</key>
+            <string>beautifyChoosePresetService</string>
+            <key>NSPortName</key>
+            <string>PromptBeautifier</string>
+            <key>NSSendTypes</key>
+            <array>
+                <string>NSStringPboardType</string>
+                <string>public.utf8-plain-text</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSMenuItem</key>
+            <dict>
+                <key>default</key>
+                <string>Prompt Beautifier/AI Coding &amp; Agent (EN)</string>
+            </dict>
+            <key>NSMessage</key>
+            <string>beautifyCodingService</string>
+            <key>NSPortName</key>
+            <string>PromptBeautifier</string>
+            <key>NSSendTypes</key>
+            <array>
+                <string>NSStringPboardType</string>
+                <string>public.utf8-plain-text</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSMenuItem</key>
+            <dict>
+                <key>default</key>
+                <string>Prompt Beautifier/Visual &amp; Image Gen (EN)</string>
+            </dict>
+            <key>NSMessage</key>
+            <string>beautifyVisualService</string>
+            <key>NSPortName</key>
+            <string>PromptBeautifier</string>
+            <key>NSSendTypes</key>
+            <array>
+                <string>NSStringPboardType</string>
+                <string>public.utf8-plain-text</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSMenuItem</key>
+            <dict>
+                <key>default</key>
+                <string>Prompt Beautifier/Clean English</string>
+            </dict>
+            <key>NSMessage</key>
+            <string>beautifyCleanEnglishService</string>
+            <key>NSPortName</key>
+            <string>PromptBeautifier</string>
+            <key>NSSendTypes</key>
+            <array>
+                <string>NSStringPboardType</string>
+                <string>public.utf8-plain-text</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSMenuItem</key>
+            <dict>
+                <key>default</key>
+                <string>Prompt Beautifier/Raw Uncensored (EN)</string>
+            </dict>
+            <key>NSMessage</key>
+            <string>beautifyRawUncensoredService</string>
+            <key>NSPortName</key>
+            <string>PromptBeautifier</string>
+            <key>NSSendTypes</key>
+            <array>
+                <string>NSStringPboardType</string>
+                <string>public.utf8-plain-text</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>
