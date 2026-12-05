@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.1 — 2026-12-05
+
+### Improved
+- **Instant Outside-Click & `Esc` Dismiss for Copy Pill:** Clicking anywhere outside the floating `⌘C` Quick-Action Pill (left or right click) or pressing `Esc` now immediately dismisses the pill while keeping its open Preset dropdown menu interactive.
+
 ## v1.0.0 — 2026-12-05
 
 Initial open-source release of **Prompt Beautifier** for macOS (Swift 6 + SwiftUI, macOS 14+).

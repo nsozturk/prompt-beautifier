@@ -8,6 +8,9 @@ final class QuickActionPillController {
 
     private var panel: NSPanel?
     private var autoHideTask: Task<Void, Never>?
+    private var globalClickMonitor: Any?
+    private var localClickMonitor: Any?
+    private var globalKeyMonitor: Any?
 
     private init() {}
 
@@ -48,12 +51,72 @@ final class QuickActionPillController {
         position(panel: panel, anchorRect: anchorRect)
         panel.orderFrontRegardless()
 
+        installDismissMonitors(appState: appState)
         scheduleAutoHide(appState: appState)
     }
 
     func hide() {
         autoHideTask?.cancel()
+        removeDismissMonitors()
         panel?.orderOut(nil)
+    }
+
+    private func installDismissMonitors(appState: AppState) {
+        removeDismissMonitors()
+
+        globalClickMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
+            Task { @MainActor in
+                guard let self, let panel = self.panel, panel.isVisible else { return }
+                if !appState.isRunning, !self.isPointInsidePillOrMenu(NSEvent.mouseLocation, panel: panel) {
+                    self.hide()
+                }
+            }
+        }
+
+        localClickMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] event in
+            guard let self, let panel = self.panel, panel.isVisible else { return event }
+            if !appState.isRunning, !self.isPointInsidePillOrMenu(NSEvent.mouseLocation, panel: panel) {
+                self.hide()
+            }
+            return event
+        }
+
+        globalKeyMonitor = NSEvent.addGlobalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            guard event.keyCode == 53 else { return } // Esc
+            Task { @MainActor in
+                guard let self, let panel = self.panel, panel.isVisible, !appState.isRunning else { return }
+                self.hide()
+            }
+        }
+    }
+
+    private func removeDismissMonitors() {
+        if let m = globalClickMonitor {
+            NSEvent.removeMonitor(m)
+            globalClickMonitor = nil
+        }
+        if let m = localClickMonitor {
+            NSEvent.removeMonitor(m)
+            localClickMonitor = nil
+        }
+        if let m = globalKeyMonitor {
+            NSEvent.removeMonitor(m)
+            globalKeyMonitor = nil
+        }
+    }
+
+    private func isPointInsidePillOrMenu(_ screenPoint: NSPoint, panel: NSPanel) -> Bool {
+        if panel.frame.insetBy(dx: -4, dy: -4).contains(screenPoint) {
+            return true
+        }
+        // Keep pill alive if the user is clicking inside its own open Preset dropdown menu
+        for win in NSApp.windows where win.isVisible && win !== panel {
+            if win.level.rawValue >= NSWindow.Level.popUpMenu.rawValue,
+               win.frame.contains(screenPoint) {
+                return true
+            }
+        }
+        return false
     }
 
     private func scheduleAutoHide(appState: AppState) {
